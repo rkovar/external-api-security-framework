@@ -1,0 +1,19 @@
+flowchart LR
+  A["Customers, partners,<br/>brokers, employees"] --> C
+  B["Bots, agentic frameworks,<br/>modified mobile clients"] --> C
+  C["Edge<br/>DDoS protection<br/>API-aware WAF<br/>bot management"] --> D
+  F["Identity provider<br/>OIDC · PAR · token exchange<br/>short lifetimes · revocation"] --- D
+  D["API gateway<br/>OAuth 2.1 / FAPI 2.0<br/>mTLS / DPoP<br/>schema validation<br/>rate and record limits<br/>field filtering"] --> H
+  H["Service<br/>object and function authorization<br/>business rules<br/>input validation"] --> J
+  J["Data<br/>encryption · tokenization<br/>field classification"]
+  K --- H
+  K["SIEM / SOAR<br/>behavioural detection<br/>automated containment"]
+  L["CI/CD<br/>SAST · SCA · DAST<br/>SBOM · signed artefacts"] --- H
+  K -. "observe · revoke · throttle" .-> D
+
+  classDef untrusted fill:#F2F2F2,stroke:#999999,color:#333333
+  classDef control fill:#D3DCE6,stroke:#1E3A5F,color:#1E3A5F
+  classDef plane fill:#FFFFFF,stroke:#5B7FA6,color:#1E3A5F,stroke-dasharray: 4 3
+  class A,B untrusted
+  class C,D,F,H,J control
+  class K,L plane
