@@ -7,7 +7,7 @@
 | Owner | Cyber Security Architecture |
 | Audience | CISO, Chief Risk Officer, Head of Technology Risk, HKMA supervisory liaison |
 | Classification | Internal |
-| Companion artefacts | `External_API_Security_Control_Matrix.xlsx` (82 controls with current-state assessment columns); `img/control_architecture.mmd` (Figure 1 source) |
+| Companion artefacts | `register/` (control matrix and CSV, 82 controls with assessment columns); `diagrams/` (Figure 1 source and render) |
 | Review cycle | Quarterly, and on any material change to HKMA guidance or the external attack surface |
 
 *Generated 14 December 2026 from the control register, pattern catalogue and reference register. Edits made to this file will be overwritten on rebuild; edit the sources and regenerate.*
