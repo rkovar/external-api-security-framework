@@ -32,6 +32,20 @@ Reconstructing a 27-events-in-23-seconds sequence requires correlated, structure
 - Logs are immutable to the application account, evidenced by a failed tamper test.
 - A session can be reconstructed end to end in under 30 minutes during an incident.
 
+## Verification
+
+**External scanning (None).** The scanner cannot see log fields, retention or tamper resistance.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Partial).** Run it, then try to reconstruct the session from logs. The reconstruction is the test.
+
+- Reconstruct one session from logs: identity, object and decision
+- Attempt to delete a log record with the application account
+- Check for gaps during the campaign
+
+**Other evidence.** Log reconstruction, tamper test, retention check
+
 ## Standards anchors
 
 OWASP ASVS 5.0 V16; NIST SP 800-53r5 AU-2, AU-3, AU-9; PCI DSS 4.0.1 10.x

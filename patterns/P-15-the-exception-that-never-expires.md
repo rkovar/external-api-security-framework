@@ -30,6 +30,19 @@ No public incident isolates this failure, which is the point: it is the mechanis
 - 100% of exceptions have a tested compensating control and a named owner.
 - Every exception appears in the quarterly risk report with its residual risk.
 
+## Verification
+
+**External scanning (None).** Exceptions are a governance artefact, invisible to a scanner.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Indirect).** It finds the controls that exceptions disabled. Correlate its findings with the exception register.
+
+- Map every finding to an open exception
+- Check whether the exception's compensating control worked
+
+**Other evidence.** Exception register review and expiry test
+
 ## Standards anchors
 
 ISO/IEC 27001:2022 clause 6.1, 10.2; HKMA C-RAF domain 1; PCICSO Code section 6.4 where designated

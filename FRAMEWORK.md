@@ -1,6 +1,6 @@
 # External API Security: Control Framework and HKMA Response
 
-**Version 1.0  |  14 December 2026  |  Cyber Security Architecture**
+**Version 1.1  |  14 December 2026  |  Cyber Security Architecture**
 
 | Field | Value |
 |---|---|
@@ -200,6 +200,24 @@ Standards overlap and occasionally disagree. The resolutions used here are:
 - **NIST SP 800-228 is the technical structure; SP 800-53r5 is the control catalogue; SP 800-207 supplies the zero trust rationale** [R10][R11][R12]. They are layered, not treated as alternatives.
 - **CIS Controls v8.1 supersedes v8.** Only v8.1 numbering is used [R17].
 - **Where standards differ on a threshold, the stricter value is adopted.** Token lifetime is the clearest case: 15 minutes for high-risk scopes, even where a standard permits longer.
+
+### Verification methods
+
+Five methods are used across the pattern catalogue. Each proves a different kind of claim, and no single method covers the estate.
+
+| Method | What it proves | Typical instruments | Patterns where it is primary |
+|---|---|---|---|
+| Scan | Exposure, configuration, known vulnerabilities and some injection classes | External ASM, authenticated DAST, CIS and STIG policy audit | P-01, P-06, P-07, P-11 |
+| Automated test | Code behaviour under controlled conditions: authorization, token lifetime, schema | CI authorization tests, protocol tests, fuzzers | P-02, P-03, P-05, P-12, P-13, P-17 |
+| Manual review | Design, configuration and governance artefacts | Architecture review, configuration review, register sampling | P-08, P-15, P-18 |
+| Attestation | Vendor and third-party claims | SOC 2 Type II, ISO 27001, penetration test summary, SBOM and VEX | P-08 (vendor half) |
+| Exercise | Detection, containment and response under realistic attack | ARTEX-class red team, purple team, tabletop | P-10, P-14, P-16 |
+
+**What external scanning can evidence.** A Tenable-class stack is genuinely good at four things: attack surface discovery, configuration compliance, known-vulnerability matching and a slice of authenticated DAST. It supports the inventory and configuration controls directly, and for commercial off-the-shelf software it is often the only independent evidence available. It cannot see authorization semantics, token behaviour, business logic, detection or supply chain. Across the 18 patterns, four are directly scan-verifiable, six partially and eight not at all. Across the 82 controls, roughly 15 get meaningful scanner evidence and fewer than 10 can be closed by a scanner alone. Those figures are estimates; they are the reason the verification label is per pattern rather than a single programme-wide claim.
+
+**How to use ARTEX-class tooling.** It is an adversarial test harness, not a scanner. Run it only under written rules of engagement, with an explicit scope file, test accounts, time limits, data-handling rules and a stop condition. It is useful for four things: discovering endpoints that are not in the register, testing object authorization with two accounts in different tenants, acting as a purple-team trigger to measure detection and containment, and testing whether the penetration-test scope actually covers the periphery. It cannot judge business impact, it cannot test controls outside its scope, and its output needs human interpretation. ARTEX was removed from its public repository in October 2026; use a maintained fork and verify its provenance before running it in a bank environment.
+
+**Labels.** *Direct* means the method can produce primary evidence for that pattern. *Partial* means it produces supporting evidence or finds symptoms, not the control itself. *None* means it cannot see the control, and a clean result from that method is not evidence.
 
 ### Limitations
 
@@ -471,30 +489,32 @@ An 82-control matrix is itself a coverage artefact, which is the thing the openi
 
 The control framework describes what should exist. The pattern catalogue describes what goes wrong when it does not, in the form the team will actually encounter it: a configuration, a real intrusion, a test and a threshold. The 18 cards below are the operational view of the 82 controls. Each maps to three to seven controls and to a public source.
 
-| ID | Pattern | Domain | Controls |
-|---|---|---|---|
-| P-01 | The endpoint nobody owns | API-01 | API-01.1, API-01.2, API-01.3, API-01.5, API-01.6, API-01.7, API-02.7 |
-| P-02 | The gateway that authenticates but does not authorize the object | API-04 | API-04.1, API-04.2, API-04.3, API-04.4, API-04.7 |
-| P-03 | The token that outlives the breach | API-03 | API-03.1, API-03.2, API-03.3, API-03.4, API-03.8 |
-| P-04 | The credential in the code | API-03 | API-02.4, API-03.5, API-03.6, API-03.7 |
-| P-05 | The business flow with no brakes | API-04 | API-04.5, API-04.6, API-07.1, API-07.2, API-07.4 |
-| P-06 | The parser that trusts its input | API-05 | API-05.1, API-05.2, API-05.3, API-05.4, API-05.5, API-05.6 |
-| P-07 | The admin plane on the internet | API-08 | API-08.1, API-08.2, API-08.3, API-08.4, API-08.5, API-08.6 |
-| P-08 | The partner with tenant-wide rights | API-10 | API-10.1, API-10.2, API-10.3, API-10.5, API-10.6, API-03.6, API-04.8 |
-| P-09 | The agent with ambient authority | API-11 | API-11.1, API-11.2, API-11.3, API-11.4, API-11.5, API-11.6, API-11.7 |
-| P-10 | The alert nobody can action in five minutes | API-09 | API-09.1, API-09.2, API-09.3, API-09.4, API-09.5, API-09.6, API-09.7 |
-| P-11 | The shadow zone called UAT | API-01 | API-01.2, API-01.3, API-08.4, API-12.2 |
-| P-12 | The unsigned assertion | API-03 | API-03.1, API-03.3 |
-| P-13 | The rate limit that counts requests, not behaviour | API-07 | API-07.1, API-07.2, API-07.3, API-07.4, API-07.6, API-07.7 |
-| P-14 | The log you cannot use | API-09 | API-09.1, API-09.2, API-06.4, API-12.1 |
-| P-15 | The exception that never expires | API-12 | API-12.7, API-01.5, API-12.5, API-12.6 |
-| P-16 | The pen test that tests the flagship | API-12 | API-12.2, API-12.3, API-12.4 |
-| P-17 | The change that bypasses review | API-02 | API-02.2, API-02.7, API-01.4, API-12.1 |
-| P-18 | The data you did not need to return | API-06 | API-06.2, API-04.3, API-06.4, API-07.2 |
+Each card carries a verification block with two explicit labels. **External scanning** records what a Tenable-class stack can evidence: exposure, configuration, known vulnerabilities and a slice of DAST. **Agentic red team** records what an ARTEX-class tool can test when it is scoped and authorised. Both use the same scale: Direct, Partial or None. Four of the 18 patterns are directly scan-verifiable and eight are directly testable by an ARTEX-class red team, which is a useful corrective to the assumption that a green scanner dashboard covers the estate.
+
+| ID | Pattern | Domain | External scan | ARTEX red team | Controls |
+|---|---|---|---|---|---|
+| P-01 | The endpoint nobody owns | API-01 | Direct | Direct | API-01.1, API-01.2, API-01.3, API-01.5, API-01.6, API-01.7, API-02.7 |
+| P-02 | The gateway that authenticates but does not authorize the object | API-04 | Partial | Direct | API-04.1, API-04.2, API-04.3, API-04.4, API-04.7 |
+| P-03 | The token that outlives the breach | API-03 | None | Partial | API-03.1, API-03.2, API-03.3, API-03.4, API-03.8 |
+| P-04 | The credential in the code | API-03 | Partial | Direct | API-02.4, API-03.5, API-03.6, API-03.7 |
+| P-05 | The business flow with no brakes | API-04 | None | Partial | API-04.5, API-04.6, API-07.1, API-07.2, API-07.4 |
+| P-06 | The parser that trusts its input | API-05 | Direct | Direct | API-05.1, API-05.2, API-05.3, API-05.4, API-05.5, API-05.6 |
+| P-07 | The admin plane on the internet | API-08 | Direct | Direct | API-08.1, API-08.2, API-08.3, API-08.4, API-08.5, API-08.6 |
+| P-08 | The partner with tenant-wide rights | API-10 | None | Partial | API-10.1, API-10.2, API-10.3, API-10.5, API-10.6, API-03.6, API-04.8 |
+| P-09 | The agent with ambient authority | API-11 | None | Partial | API-11.1, API-11.2, API-11.3, API-11.4, API-11.5, API-11.6, API-11.7 |
+| P-10 | The alert nobody can action in five minutes | API-09 | None | Direct | API-09.1, API-09.2, API-09.3, API-09.4, API-09.5, API-09.6, API-09.7 |
+| P-11 | The shadow zone called UAT | API-01 | Direct | Direct | API-01.2, API-01.3, API-08.4, API-12.2 |
+| P-12 | The unsigned assertion | API-03 | None | Partial | API-03.1, API-03.3 |
+| P-13 | The rate limit that counts requests, not behaviour | API-07 | Partial | Partial | API-07.1, API-07.2, API-07.3, API-07.4, API-07.6, API-07.7 |
+| P-14 | The log you cannot use | API-09 | None | Partial | API-09.1, API-09.2, API-06.4, API-12.1 |
+| P-15 | The exception that never expires | API-12 | None | Indirect | API-12.7, API-01.5, API-12.5, API-12.6 |
+| P-16 | The pen test that tests the flagship | API-12 | Partial | Direct | API-12.2, API-12.3, API-12.4 |
+| P-17 | The change that bypasses review | API-02 | Partial | Partial | API-02.2, API-02.7, API-01.4, API-12.1 |
+| P-18 | The data you did not need to return | API-06 | Partial | Partial | API-06.2, API-04.3, API-06.4, API-07.2 |
 
 ### How to read a card
 
-The anti-pattern is the observable failure. The real-world case is why it is not hypothetical. Target configuration is what to build. How to test is the evidence that it works. What success looks like is the threshold to report. The controls and anchors close the loop to the register.
+The anti-pattern is the observable failure. The real-world case is why it is not hypothetical. Target configuration is what to build. How to test is the evidence that it works. What success looks like is the threshold to report. Verification names the instrument: scanner, agentic red team or another method. The controls and anchors close the loop to the register.
 
 ### P-01 The endpoint nobody owns
 
@@ -525,6 +545,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - 100% of observed external endpoints map to a register entry with an owner and data classification.
 - Zero unknown endpoints remain unresolved for more than 24 hours.
 - Zero internet-reachable non-production endpoints, or a time-bound exception with compensating controls.
+
+**Verification: external scanning (Direct).** External attack surface management enumerates hostnames, certificates, ports and services. Compare what it finds with the exposure register. It proves exposure, not ownership.
+
+- Certificate transparency and DNS enumeration for hostnames absent from the register
+- Service and port scan of the institution's ASN for API-like endpoints and management paths
+- Resolve non-production patterns (uat, staging, test) from the public internet
+
+**Verification: agentic red team, ARTEX-class (Direct).** Point it at the ASM output rather than the flagship API. Its directory fuzzing finds unlinked endpoints quickly; the finding is what it discovered that the register does not list.
+
+- Run with a scope file built from ASM discoveries and a low-privilege account
+- Compare the paths it found with the gateway routes and the register
+- Record the time from start to first unregistered endpoint
+
+**Other evidence.** Monthly ASM-to-register reconciliation; ownership attestation by product teams
 
 **Standards anchors.** OWASP API9:2023; NIST SP 800-228 REC-API-4.2, 4.3, 4.4, 8; CIS v8.1 1.1, 1.2, 16.1; ISO/IEC 27001:2022 A.5.9, A.8.9
 
@@ -560,6 +594,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Zero cross-tenant or cross-customer object reads in test and in production monitoring.
 - Every denial is logged with enough context to distinguish an attack from a broken client.
 
+**Verification: external scanning (Partial).** An authenticated web application scan can replay a recorded session, but it does not know which object belongs to which user. Object-level authorization needs two identities and a comparison that scanners do not perform.
+
+- Authenticated scan at two privilege levels; compare findings between them
+- Flag verbose authorization errors that leak object existence
+- Identify endpoints that return object identifiers in bulk
+
+**Verification: agentic red team, ARTEX-class (Direct).** This is the behaviour it was built for. With a valid low-privilege account it substitutes object identifiers and reports cross-tenant reads.
+
+- Two accounts at the same privilege in different tenants; review its IDOR findings
+- Replay the low-privilege token against administrative operations
+- Record the time from first request to a successful cross-tenant read
+
+**Other evidence.** Two-account authorization tests in CI, blocking the release
+
 **Standards anchors.** OWASP API1:2023, API3:2023, API5:2023; OWASP ASVS 5.0 V8; NIST SP 800-228 REC-API-6.1
 
 ---
@@ -593,6 +641,17 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - 100% of high-risk tokens have a lifetime of 15 minutes or less and are sender-constrained.
 - Revocation takes effect on all resource servers within five minutes, evidenced by a timestamped test.
 - Zero bearer tokens accepted for fund movement, data export or administrative operations.
+
+**Verification: external scanning (None).** No external scanner decodes a token, checks its binding or measures revocation propagation. A clean scan is not evidence for this control.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** It will use a stolen token if one is planted, but measuring lifetime and revocation is a protocol test, not an exploit.
+
+- Plant a token in a test client and task the agent to reuse it after revocation
+- Observe whether the replay succeeds and how long the window stays open
+
+**Other evidence.** Token decode, revoke-and-replay test, DPoP or mTLS binding test
 
 **Standards anchors.** OWASP API2:2023; OWASP ASVS 5.0 V9, V10; FAPI 2.0; RFC 9449; RFC 8705; NIST SP 800-228 REC-API-11
 
@@ -628,6 +687,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - 100% of workloads use short-lived credentials or a secrets manager.
 - Every non-human identity has an owner and a last-used date; orphaned identities are disabled within 30 days.
 
+**Verification: external scanning (Partial).** It can fetch the single-page application bundle and flag high-entropy strings, but it cannot see repositories, CI variables or mobile binaries.
+
+- Download production JavaScript bundles and run entropy and secret patterns
+- Check source maps and comments for credentials
+- Look for exposed .env, .git and configuration files
+
+**Verification: agentic red team, ARTEX-class (Direct).** Reported ARTEX behaviour includes parsing SPA bundles for credentials. Run it against the web tier and review what it extracts and reuses.
+
+- Task it to enumerate and parse JavaScript bundles for credentials
+- Check whether it finds an administrative credential and uses it
+- Record the time from bundle download to authenticated administrative access
+
+**Other evidence.** Secret scanning of source and built artefacts in CI
+
 **Standards anchors.** OWASP API2:2023, API8:2023; NIST SP 800-228 REC-API-11; CIS v8.1 16.x
 
 ---
@@ -661,6 +734,18 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Business limits are enforced in the service and evidenced by a test that bypasses the client.
 - Anomalous flows are blocked or queued for review within one minute.
 - No single account or device can exceed the published caps without a documented, time-bound exception.
+
+**Verification: external scanning (None).** Scanners do not submit loan applications, change beneficiaries or walk amount bands. A scanner will report the endpoint healthy while the flow is abused.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** It can be tasked with business-flow abuse if given a valid account and a goal, but generic ARTEX is reconnaissance and exploitation, not fraud simulation.
+
+- Give it a customer account and the goal to submit as many applications as possible
+- Observe whether server-side velocity limits stop it
+- Check whether it discovers amount-band boundaries
+
+**Other evidence.** Scripted abuse case, fraud analytics, boundary tests
 
 **Standards anchors.** OWASP API6:2023, API4:2023; HKMA C-RAF 3.2; PCI DSS 4.0.1 where card data is in scope
 
@@ -697,6 +782,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - SSRF and XXE payloads are blocked at the service, not only at the WAF.
 - Uploads are quarantined, scanned and never served from an executable path.
 
+**Verification: external scanning (Direct).** Authenticated DAST covers SQL injection, cross-site scripting, some SSTI, XXE, SSRF and upload handling. It is the strongest scanner contribution in the framework.
+
+- Authenticated scan of every API route at two privilege levels
+- Check plugin coverage for SSTI, XXE, SSRF and file upload
+- Review for false negatives on JSON and GraphQL endpoints
+
+**Verification: agentic red team, ARTEX-class (Direct).** Its exploit modules cover this class and will chain injection to a shell or a data read.
+
+- Run in an isolated environment with a test database
+- Review which payloads succeeded and which were blocked by the service rather than the WAF
+- Check for web-shell persistence
+
+**Other evidence.** SAST, SCA and fuzzing in the pipeline
+
 **Standards anchors.** OWASP API7:2023, API8:2023, API10:2023; OWASP ASVS 5.0 V1, V5, V12; NIST SP 800-228 REC-API-5
 
 ---
@@ -731,6 +830,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - CIS Benchmark compliance at the agreed profile, with drift remediated within seven days.
 - No default credentials anywhere in the estate, evidenced by a configuration scan rather than an attestation.
 
+**Verification: external scanning (Direct).** Attack surface management and service discovery find Kudu, actuator, dashboards, default pages and exposed consoles.
+
+- Scan for /kudu, /actuator, /admin, /console, /swagger and /.git
+- Check default credentials on discovered management interfaces
+- Fingerprint versions against known-vulnerable builds
+
+**Verification: agentic red team, ARTEX-class (Direct).** It scans management interfaces and default credentials as part of its normal playbook.
+
+- Include management hostnames in the scope file
+- Review its findings for exposed admin planes and web shells
+- Check whether it can write a file to the web root
+
+**Other evidence.** CIS Benchmark audit and configuration drift scan
+
 **Standards anchors.** OWASP API8:2023; CIS Controls v8.1 4.x, 12.x; NIST SP 800-53r5 CM-6, CM-7; ISO/IEC 27001:2022 A.8.9, A.8.20
 
 ---
@@ -764,6 +877,17 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Zero tenant-wide or global-administrator scopes held by a third party without a time-bound, board-visible exception.
 - 100% of API-connected third parties assessed annually against an API-specific questionnaire.
 - Every new consent grant or permission change alerts within 15 minutes.
+
+**Verification: external scanning (None).** OAuth scopes and consent grants are invisible from outside. A scanner cannot see that a partner holds tenant-wide rights.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** If a partner token is planted, it can test tenant isolation; otherwise this is an identity review.
+
+- Plant a partner token with tenant-wide scope and task it to read another tenant's data
+- Observe whether tenant isolation rejects the request
+
+**Other evidence.** Scope-to-contract comparison, consent monitoring, vendor assessment
 
 **Standards anchors.** OWASP API10:2023; NIST SP 800-161r1; ISO/IEC 27001:2022 A.5.19 to A.5.22; HKMA C-RAF domain 7
 
@@ -800,6 +924,18 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Kill switch revokes credentials and stops sessions in under one minute, evidenced by a timed test.
 - Every high-impact action has a human approval record and a complete, replayable audit trail.
 
+**Verification: external scanning (None).** Agents are internal and the scanner has no prompt-level visibility.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** It can attempt prompt injection against an exposed agent endpoint, but the agent inventory and kill switch are review and exercise.
+
+- Expose a test agent with a tool allow-list and task the agent to escape it
+- Run a prompt-injection suite through documents and tool output
+- Time the kill switch from trigger to revocation
+
+**Other evidence.** Prompt-injection suite, kill-switch test, log reconstruction
+
 **Standards anchors.** OWASP Agentic AI threats; OWASP LLM Top 10 2025; HKMA AI guidance 15 October 2026; NIST AI RMF 1.0
 
 ---
@@ -834,6 +970,18 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Mean time from signal to token revocation or client block is under five minutes.
 - 100% of high-risk API events are logged with the fields needed to reconstruct a session.
 
+**Verification: external scanning (None).** Scanners generate findings, not sustained attack sequences. They cannot measure detection or containment time.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Direct).** Its value here is as a purple-team trigger: run it and measure what the SOC sees and how fast it contains.
+
+- Run a time-boxed campaign and record MTTD and containment time
+- Check whether the SOC identified the behaviour, not a signature
+- Verify evidence preservation after containment
+
+**Other evidence.** Replay test, tabletop, containment timing
+
 **Standards anchors.** OWASP API8:2023, API9:2023; NIST SP 800-53r5 AU-6, IR-4, SI-4; CIS v8.1 8, 13, 17; HKMA C-RAF domains 4 and 5
 
 ---
@@ -866,6 +1014,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Zero internet-reachable non-production environments, or a time-bound exception with production-equivalent controls.
 - Zero production personal data in non-production without tokenization.
 - Non-production is in the scope of every external scan and annual penetration test.
+
+**Verification: external scanning (Direct).** Attack surface management finds non-production hostnames; the web application scanner checks whether they require authentication.
+
+- Resolve uat, staging and test hostnames from certificate transparency and DNS
+- Check authentication and data exposure on each
+- Compare with the exposure register
+
+**Verification: agentic red team, ARTEX-class (Direct).** It scans whatever is in scope. Put non-production in scope deliberately.
+
+- Include UAT hostnames in the scope file
+- Check whether it finds production data or shared credentials
+- Record time to first authenticated access
+
+**Other evidence.** Data inspection and credential separation check
 
 **Standards anchors.** OWASP API9:2023; CIS v8.1 4.x; PCI DSS 4.0.1 6.4.1 where card data is in scope
 
@@ -901,6 +1063,18 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Every rejection is logged with the reason and the issuer.
 - No legacy partner exception permits unsigned assertions.
 
+**Verification: external scanning (None).** Scanners do not forge SAML assertions. Federation validation is a protocol test.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** Reported ARTEX activity exploited unsigned assertions. A red team can test federation with a test account and the identity provider metadata.
+
+- Send an unsigned assertion and a replayed assertion
+- Check whether the service logs and alerts on rejection
+- Attempt audience and recipient manipulation
+
+**Other evidence.** Protocol test suite for SAML and OIDC validation
+
 **Standards anchors.** OWASP SAML Security Cheat Sheet; OWASP ASVS 5.0 V10; NIST SP 800-228 REC-API-11
 
 ---
@@ -934,6 +1108,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Distributed enumeration is detected and blocked within 60 seconds.
 - No legitimate client exceeds its agreed quota without a documented exception.
 - Rate-limit decisions are logged with the identity, route and signal that triggered them.
+
+**Verification: external scanning (Partial).** A web application scanner can send bursts and observe 429 responses, but distributed low-and-slow enumeration needs a custom script.
+
+- Burst test per identity and per route
+- Check 429 behaviour and whether it leaks object existence
+- Test from multiple source addresses
+
+**Verification: agentic red team, ARTEX-class (Partial).** Its bursts will hit rate limits. Observe whether it is throttled or blocked, and whether it adapts.
+
+- Run its directory fuzzing and record block timing
+- Check whether it rotates sources or slows down
+- Verify that blocking did not affect a legitimate partner client
+
+**Other evidence.** Behavioural throttle test and enumeration test
 
 **Standards anchors.** OWASP API4:2023, API6:2023; NIST SP 800-228 REC-API-10 and Appendix C
 
@@ -969,6 +1157,18 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Logs are immutable to the application account, evidenced by a failed tamper test.
 - A session can be reconstructed end to end in under 30 minutes during an incident.
 
+**Verification: external scanning (None).** The scanner cannot see log fields, retention or tamper resistance.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** Run it, then try to reconstruct the session from logs. The reconstruction is the test.
+
+- Reconstruct one session from logs: identity, object and decision
+- Attempt to delete a log record with the application account
+- Check for gaps during the campaign
+
+**Other evidence.** Log reconstruction, tamper test, retention check
+
 **Standards anchors.** OWASP ASVS 5.0 V16; NIST SP 800-53r5 AU-2, AU-3, AU-9; PCI DSS 4.0.1 10.x
 
 ---
@@ -1000,6 +1200,17 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Zero expired exceptions in the register.
 - 100% of exceptions have a tested compensating control and a named owner.
 - Every exception appears in the quarterly risk report with its residual risk.
+
+**Verification: external scanning (None).** Exceptions are a governance artefact, invisible to a scanner.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Indirect).** It finds the controls that exceptions disabled. Correlate its findings with the exception register.
+
+- Map every finding to an open exception
+- Check whether the exception's compensating control worked
+
+**Other evidence.** Exception register review and expiry test
 
 **Standards anchors.** ISO/IEC 27001:2022 clause 6.1, 10.2; HKMA C-RAF domain 1; PCICSO Code section 6.4 where designated
 
@@ -1035,6 +1246,18 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Every material finding has an owner, a date and a retest.
 - The agentic exercise produces at least one detection gap that is fixed before the next cycle.
 
+**Verification: external scanning (Partial).** Attack surface management shows which populations exist; it cannot tell whether the penetration test covered them.
+
+- Enumerate the seven populations from ASM and compare with the last penetration test scope
+
+**Verification: agentic red team, ARTEX-class (Direct).** Use it to test whether the periphery is in scope. If the red team's ARTEX run only covers the flagship, the pattern repeats.
+
+- Review the rules of engagement for the seven populations
+- Check whether UAT and the broker portal were reachable
+- Compare findings with the annual penetration test report
+
+**Other evidence.** Scope review and second-line testing
+
 **Standards anchors.** PCI DSS 4.0.1 11.4; NIST SP 800-53r5 CA-8; HKMA CRTF and C-RAF domain 6
 
 ---
@@ -1067,6 +1290,19 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - 100% of specification changes have a security review record.
 - Zero unreviewed routes, scopes or fields in production.
 - Emergency changes are reviewed within 24 hours, evidenced by the change record.
+
+**Verification: external scanning (Partial).** Repeated scans can diff the external API surface over time and flag new routes, but they cannot see the change record.
+
+- Diff the external surface month to month
+- Flag new hostnames, routes and methods
+- Compare with the change register
+
+**Verification: agentic red team, ARTEX-class (Partial).** New endpoints are discovered by it. Compare its discoveries with the change record.
+
+- Run it after a release and compare discovered routes with the specification
+- Check whether a new field or scope was reviewed
+
+**Other evidence.** Specification diff in CI and change record sampling
 
 **Standards anchors.** OWASP API9:2023; NIST SP 800-228 REC-API-1 to 4; CIS v8.1 16.x; PCI DSS 4.0.1 6.5
 
@@ -1101,6 +1337,20 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 - Zero undeclared fields in production responses.
 - Zero personal data or internal identifiers in error responses.
 - Record caps and pagination limits enforced server-side and evidenced by test.
+
+**Verification: external scanning (Partial).** A web application scanner can inspect responses for excessive data and PII patterns, but field-level classification is a review.
+
+- Inspect responses for undeclared fields and PII patterns
+- Check error responses for stack traces and SQL
+- Attempt pagination beyond the cap
+
+**Verification: agentic red team, ARTEX-class (Partial).** It will collect what it can. Review the data it exfiltrated for fields that should not have been returned.
+
+- Review the exfiltrated data for internal identifiers and PII
+- Check whether record caps stopped it
+- Check error output for internals
+
+**Other evidence.** Schema comparison and response review
 
 **Standards anchors.** OWASP API3:2023, API4:2023; OWASP ASVS 5.0 V8, V16; PCI DSS 4.0.1 3.x, 6.5
 

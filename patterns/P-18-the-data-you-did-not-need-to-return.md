@@ -32,6 +32,22 @@ About 67,000 individuals' personal data was exfiltrated in the Korean intrusions
 - Zero personal data or internal identifiers in error responses.
 - Record caps and pagination limits enforced server-side and evidenced by test.
 
+## Verification
+
+**External scanning (Partial).** A web application scanner can inspect responses for excessive data and PII patterns, but field-level classification is a review.
+
+- Inspect responses for undeclared fields and PII patterns
+- Check error responses for stack traces and SQL
+- Attempt pagination beyond the cap
+
+**Agentic red team, ARTEX-class (Partial).** It will collect what it can. Review the data it exfiltrated for fields that should not have been returned.
+
+- Review the exfiltrated data for internal identifiers and PII
+- Check whether record caps stopped it
+- Check error output for internals
+
+**Other evidence.** Schema comparison and response review
+
 ## Standards anchors
 
 OWASP API3:2023, API4:2023; OWASP ASVS 5.0 V8, V16; PCI DSS 4.0.1 3.x, 6.5

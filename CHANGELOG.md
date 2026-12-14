@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1 — 14 December 2026
+
+- Added a verification block to every pattern card: what external scanning (Tenable-class) can evidence, what an ARTEX-class red team can test, and the non-scan evidence for the rest.
+- Added external scan and ARTEX columns to the pattern index, using Direct, Partial and None labels.
+- Added the verification-methods section to the methodology, including the estimate that four of the 18 patterns are directly scan-verifiable and eight are directly testable by an ARTEX-class red team.
+
 ## v1.0 — 14 December 2026
 
 Initial repository.

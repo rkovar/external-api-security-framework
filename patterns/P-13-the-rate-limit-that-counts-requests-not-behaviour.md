@@ -32,6 +32,22 @@ ARTEX probed more than 500 paths in a burst and moved between requests in second
 - No legitimate client exceeds its agreed quota without a documented exception.
 - Rate-limit decisions are logged with the identity, route and signal that triggered them.
 
+## Verification
+
+**External scanning (Partial).** A web application scanner can send bursts and observe 429 responses, but distributed low-and-slow enumeration needs a custom script.
+
+- Burst test per identity and per route
+- Check 429 behaviour and whether it leaks object existence
+- Test from multiple source addresses
+
+**Agentic red team, ARTEX-class (Partial).** Its bursts will hit rate limits. Observe whether it is throttled or blocked, and whether it adapts.
+
+- Run its directory fuzzing and record block timing
+- Check whether it rotates sources or slows down
+- Verify that blocking did not affect a legitimate partner client
+
+**Other evidence.** Behavioural throttle test and enumeration test
+
 ## Standards anchors
 
 OWASP API4:2023, API6:2023; NIST SP 800-228 REC-API-10 and Appendix C

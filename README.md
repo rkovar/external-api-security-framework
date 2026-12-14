@@ -2,7 +2,7 @@
 
 Working repository for the external API security control framework, the pattern catalogue and the HKMA/ARTEX response.
 
-**Status:** v1.0, 14 December 2026  |  **Classification:** Internal  |  **Owner:** Cyber Security Architecture
+**Status:** v1.1, 14 December 2026  |  **Classification:** Internal  |  **Owner:** Cyber Security Architecture
 
 ## The argument in one paragraph
 
@@ -14,7 +14,7 @@ The HKMA circular of 2 June 2026 asks authorised institutions to test whether th
 |---|---|---|
 | `FRAMEWORK.md` | The complete document: argument, methodology, control framework, pattern catalogue, regulatory mapping, operating plan, register appendix and references | Reading end to end, printing, or pasting into a corporate workspace |
 | `methodology.md` | Source selection, evidence grading, derivation logic, standards conflicts, limitations and maintenance | Defending the method in a review |
-| `patterns/` | 18 pattern cards, one file each, with anti-pattern, real-world case, target configuration, test and success criteria | Lifting a single pattern into a design review or control assessment |
+| `patterns/` | 18 pattern cards, one file each, with anti-pattern, real-world case, target configuration, test, success criteria and a verification block (external scan, ARTEX-class red team, other evidence) | Lifting a single pattern into a design review or control assessment |
 | `register/controls.csv` | The 82 controls with every field: statement, standards mapping, guidance, evidence, test, owner, frequency and KRI | Filtering, sorting, importing into a GRC tool |
 | `register/External_API_Security_Control_Matrix.xlsx` | The same register with assessment columns (current state, gap, target date, notes), data validation and charts | Running the current-state assessment with control owners |
 | `register/field-definitions.md` | Definitions for every column in the CSV | Avoiding ambiguity when the register is populated |

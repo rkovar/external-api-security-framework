@@ -31,6 +31,22 @@ The CSA Labs analysis of the Korean intrusions describes staging and UAT systems
 - Zero production personal data in non-production without tokenization.
 - Non-production is in the scope of every external scan and annual penetration test.
 
+## Verification
+
+**External scanning (Direct).** Attack surface management finds non-production hostnames; the web application scanner checks whether they require authentication.
+
+- Resolve uat, staging and test hostnames from certificate transparency and DNS
+- Check authentication and data exposure on each
+- Compare with the exposure register
+
+**Agentic red team, ARTEX-class (Direct).** It scans whatever is in scope. Put non-production in scope deliberately.
+
+- Include UAT hostnames in the scope file
+- Check whether it finds production data or shared credentials
+- Record time to first authenticated access
+
+**Other evidence.** Data inspection and credential separation check
+
 ## Standards anchors
 
 OWASP API9:2023; CIS v8.1 4.x; PCI DSS 4.0.1 6.4.1 where card data is in scope

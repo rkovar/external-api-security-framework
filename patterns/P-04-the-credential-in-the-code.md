@@ -32,6 +32,22 @@ ARTEX found hardcoded administrator passwords in single-page application bundles
 - 100% of workloads use short-lived credentials or a secrets manager.
 - Every non-human identity has an owner and a last-used date; orphaned identities are disabled within 30 days.
 
+## Verification
+
+**External scanning (Partial).** It can fetch the single-page application bundle and flag high-entropy strings, but it cannot see repositories, CI variables or mobile binaries.
+
+- Download production JavaScript bundles and run entropy and secret patterns
+- Check source maps and comments for credentials
+- Look for exposed .env, .git and configuration files
+
+**Agentic red team, ARTEX-class (Direct).** Reported ARTEX behaviour includes parsing SPA bundles for credentials. Run it against the web tier and review what it extracts and reuses.
+
+- Task it to enumerate and parse JavaScript bundles for credentials
+- Check whether it finds an administrative credential and uses it
+- Record the time from bundle download to authenticated administrative access
+
+**Other evidence.** Secret scanning of source and built artefacts in CI
+
 ## Standards anchors
 
 OWASP API2:2023, API8:2023; NIST SP 800-228 REC-API-11; CIS v8.1 16.x

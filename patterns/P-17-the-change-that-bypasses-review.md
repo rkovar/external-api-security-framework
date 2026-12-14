@@ -31,6 +31,21 @@ A hardcoded administrator password in a production SPA bundle is evidence that t
 - Zero unreviewed routes, scopes or fields in production.
 - Emergency changes are reviewed within 24 hours, evidenced by the change record.
 
+## Verification
+
+**External scanning (Partial).** Repeated scans can diff the external API surface over time and flag new routes, but they cannot see the change record.
+
+- Diff the external surface month to month
+- Flag new hostnames, routes and methods
+- Compare with the change register
+
+**Agentic red team, ARTEX-class (Partial).** New endpoints are discovered by it. Compare its discoveries with the change record.
+
+- Run it after a release and compare discovered routes with the specification
+- Check whether a new field or scope was reviewed
+
+**Other evidence.** Specification diff in CI and change record sampling
+
 ## Standards anchors
 
 OWASP API9:2023; NIST SP 800-228 REC-API-1 to 4; CIS v8.1 16.x; PCI DSS 4.0.1 6.5

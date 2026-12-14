@@ -32,6 +32,22 @@ The South Korean intrusions did not start at the flagship mobile banking API. Th
 - Zero unknown endpoints remain unresolved for more than 24 hours.
 - Zero internet-reachable non-production endpoints, or a time-bound exception with compensating controls.
 
+## Verification
+
+**External scanning (Direct).** External attack surface management enumerates hostnames, certificates, ports and services. Compare what it finds with the exposure register. It proves exposure, not ownership.
+
+- Certificate transparency and DNS enumeration for hostnames absent from the register
+- Service and port scan of the institution's ASN for API-like endpoints and management paths
+- Resolve non-production patterns (uat, staging, test) from the public internet
+
+**Agentic red team, ARTEX-class (Direct).** Point it at the ASM output rather than the flagship API. Its directory fuzzing finds unlinked endpoints quickly; the finding is what it discovered that the register does not list.
+
+- Run with a scope file built from ASM discoveries and a low-privilege account
+- Compare the paths it found with the gateway routes and the register
+- Record the time from start to first unregistered endpoint
+
+**Other evidence.** Monthly ASM-to-register reconciliation; ownership attestation by product teams
+
 ## Standards anchors
 
 OWASP API9:2023; NIST SP 800-228 REC-API-4.2, 4.3, 4.4, 8; CIS v8.1 1.1, 1.2, 16.1; ISO/IEC 27001:2022 A.5.9, A.8.9

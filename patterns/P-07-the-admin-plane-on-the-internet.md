@@ -32,6 +32,22 @@ ARTEX abused Kudu administrative APIs to execute commands, planted JSP and PHP w
 - CIS Benchmark compliance at the agreed profile, with drift remediated within seven days.
 - No default credentials anywhere in the estate, evidenced by a configuration scan rather than an attestation.
 
+## Verification
+
+**External scanning (Direct).** Attack surface management and service discovery find Kudu, actuator, dashboards, default pages and exposed consoles.
+
+- Scan for /kudu, /actuator, /admin, /console, /swagger and /.git
+- Check default credentials on discovered management interfaces
+- Fingerprint versions against known-vulnerable builds
+
+**Agentic red team, ARTEX-class (Direct).** It scans management interfaces and default credentials as part of its normal playbook.
+
+- Include management hostnames in the scope file
+- Review its findings for exposed admin planes and web shells
+- Check whether it can write a file to the web root
+
+**Other evidence.** CIS Benchmark audit and configuration drift scan
+
 ## Standards anchors
 
 OWASP API8:2023; CIS Controls v8.1 4.x, 12.x; NIST SP 800-53r5 CM-6, CM-7; ISO/IEC 27001:2022 A.8.9, A.8.20

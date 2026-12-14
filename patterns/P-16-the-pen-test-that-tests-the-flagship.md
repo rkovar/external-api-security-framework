@@ -32,6 +32,20 @@ The Korean intrusions entered through a broker loan-inquiry service and an emplo
 - Every material finding has an owner, a date and a retest.
 - The agentic exercise produces at least one detection gap that is fixed before the next cycle.
 
+## Verification
+
+**External scanning (Partial).** Attack surface management shows which populations exist; it cannot tell whether the penetration test covered them.
+
+- Enumerate the seven populations from ASM and compare with the last penetration test scope
+
+**Agentic red team, ARTEX-class (Direct).** Use it to test whether the periphery is in scope. If the red team's ARTEX run only covers the flagship, the pattern repeats.
+
+- Review the rules of engagement for the seven populations
+- Check whether UAT and the broker portal were reachable
+- Compare findings with the annual penetration test report
+
+**Other evidence.** Scope review and second-line testing
+
 ## Standards anchors
 
 PCI DSS 4.0.1 11.4; NIST SP 800-53r5 CA-8; HKMA CRTF and C-RAF domain 6

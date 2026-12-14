@@ -36,6 +36,24 @@ Standards overlap and occasionally disagree. The resolutions used here are:
 - **CIS Controls v8.1 supersedes v8.** Only v8.1 numbering is used [R17].
 - **Where standards differ on a threshold, the stricter value is adopted.** Token lifetime is the clearest case: 15 minutes for high-risk scopes, even where a standard permits longer.
 
+### Verification methods
+
+Five methods are used across the pattern catalogue. Each proves a different kind of claim, and no single method covers the estate.
+
+| Method | What it proves | Typical instruments | Patterns where it is primary |
+|---|---|---|---|
+| Scan | Exposure, configuration, known vulnerabilities and some injection classes | External ASM, authenticated DAST, CIS and STIG policy audit | P-01, P-06, P-07, P-11 |
+| Automated test | Code behaviour under controlled conditions: authorization, token lifetime, schema | CI authorization tests, protocol tests, fuzzers | P-02, P-03, P-05, P-12, P-13, P-17 |
+| Manual review | Design, configuration and governance artefacts | Architecture review, configuration review, register sampling | P-08, P-15, P-18 |
+| Attestation | Vendor and third-party claims | SOC 2 Type II, ISO 27001, penetration test summary, SBOM and VEX | P-08 (vendor half) |
+| Exercise | Detection, containment and response under realistic attack | ARTEX-class red team, purple team, tabletop | P-10, P-14, P-16 |
+
+**What external scanning can evidence.** A Tenable-class stack is genuinely good at four things: attack surface discovery, configuration compliance, known-vulnerability matching and a slice of authenticated DAST. It supports the inventory and configuration controls directly, and for commercial off-the-shelf software it is often the only independent evidence available. It cannot see authorization semantics, token behaviour, business logic, detection or supply chain. Across the 18 patterns, four are directly scan-verifiable, six partially and eight not at all. Across the 82 controls, roughly 15 get meaningful scanner evidence and fewer than 10 can be closed by a scanner alone. Those figures are estimates; they are the reason the verification label is per pattern rather than a single programme-wide claim.
+
+**How to use ARTEX-class tooling.** It is an adversarial test harness, not a scanner. Run it only under written rules of engagement, with an explicit scope file, test accounts, time limits, data-handling rules and a stop condition. It is useful for four things: discovering endpoints that are not in the register, testing object authorization with two accounts in different tenants, acting as a purple-team trigger to measure detection and containment, and testing whether the penetration-test scope actually covers the periphery. It cannot judge business impact, it cannot test controls outside its scope, and its output needs human interpretation. ARTEX was removed from its public repository in October 2026; use a maintained fork and verify its provenance before running it in a bank environment.
+
+**Labels.** *Direct* means the method can produce primary evidence for that pattern. *Partial* means it produces supporting evidence or finds symptoms, not the control itself. *None* means it cannot see the control, and a clean result from that method is not evidence.
+
 ### Limitations
 
 The framework has no access to the institution's estate. The current-state column in the register is blank by design; the assessment is the institution's to make. Incident details are drawn from public reporting, and attributions are the reporters', not this document's. Control statements are design requirements, not a compliance attestation, and a green control matrix is not evidence that the control operates.

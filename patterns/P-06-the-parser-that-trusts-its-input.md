@@ -33,6 +33,22 @@ The ARTEX exploit list is ordinary: SQL injection, server-side template injectio
 - SSRF and XXE payloads are blocked at the service, not only at the WAF.
 - Uploads are quarantined, scanned and never served from an executable path.
 
+## Verification
+
+**External scanning (Direct).** Authenticated DAST covers SQL injection, cross-site scripting, some SSTI, XXE, SSRF and upload handling. It is the strongest scanner contribution in the framework.
+
+- Authenticated scan of every API route at two privilege levels
+- Check plugin coverage for SSTI, XXE, SSRF and file upload
+- Review for false negatives on JSON and GraphQL endpoints
+
+**Agentic red team, ARTEX-class (Direct).** Its exploit modules cover this class and will chain injection to a shell or a data read.
+
+- Run in an isolated environment with a test database
+- Review which payloads succeeded and which were blocked by the service rather than the WAF
+- Check for web-shell persistence
+
+**Other evidence.** SAST, SCA and fuzzing in the pipeline
+
 ## Standards anchors
 
 OWASP API7:2023, API8:2023, API10:2023; OWASP ASVS 5.0 V1, V5, V12; NIST SP 800-228 REC-API-5

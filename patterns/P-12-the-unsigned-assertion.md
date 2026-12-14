@@ -32,6 +32,20 @@ The FBI lists unsigned SAML assertions among the weaknesses ARTEX exploited [R6]
 - Every rejection is logged with the reason and the issuer.
 - No legacy partner exception permits unsigned assertions.
 
+## Verification
+
+**External scanning (None).** Scanners do not forge SAML assertions. Federation validation is a protocol test.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Partial).** Reported ARTEX activity exploited unsigned assertions. A red team can test federation with a test account and the identity provider metadata.
+
+- Send an unsigned assertion and a replayed assertion
+- Check whether the service logs and alerts on rejection
+- Attempt audience and recipient manipulation
+
+**Other evidence.** Protocol test suite for SAML and OIDC validation
+
 ## Standards anchors
 
 OWASP SAML Security Cheat Sheet; OWASP ASVS 5.0 V10; NIST SP 800-228 REC-API-11

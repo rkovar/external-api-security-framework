@@ -32,6 +32,20 @@ ARTEX execution sequences ran in bursts of 2 to 25 seconds; one produced 27 even
 - Mean time from signal to token revocation or client block is under five minutes.
 - 100% of high-risk API events are logged with the fields needed to reconstruct a session.
 
+## Verification
+
+**External scanning (None).** Scanners generate findings, not sustained attack sequences. They cannot measure detection or containment time.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Direct).** Its value here is as a purple-team trigger: run it and measure what the SOC sees and how fast it contains.
+
+- Run a time-boxed campaign and record MTTD and containment time
+- Check whether the SOC identified the behaviour, not a signature
+- Verify evidence preservation after containment
+
+**Other evidence.** Replay test, tabletop, containment timing
+
 ## Standards anchors
 
 OWASP API8:2023, API9:2023; NIST SP 800-53r5 AU-6, IR-4, SI-4; CIS v8.1 8, 13, 17; HKMA C-RAF domains 4 and 5

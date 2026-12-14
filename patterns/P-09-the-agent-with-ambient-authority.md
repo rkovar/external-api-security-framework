@@ -33,6 +33,20 @@ The HKMA's October 2026 guidance requires an AI inventory, named ownership, huma
 - Kill switch revokes credentials and stops sessions in under one minute, evidenced by a timed test.
 - Every high-impact action has a human approval record and a complete, replayable audit trail.
 
+## Verification
+
+**External scanning (None).** Agents are internal and the scanner has no prompt-level visibility.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Partial).** It can attempt prompt injection against an exposed agent endpoint, but the agent inventory and kill switch are review and exercise.
+
+- Expose a test agent with a tool allow-list and task the agent to escape it
+- Run a prompt-injection suite through documents and tool output
+- Time the kill switch from trigger to revocation
+
+**Other evidence.** Prompt-injection suite, kill-switch test, log reconstruction
+
 ## Standards anchors
 
 OWASP Agentic AI threats; OWASP LLM Top 10 2025; HKMA AI guidance 15 October 2026; NIST AI RMF 1.0

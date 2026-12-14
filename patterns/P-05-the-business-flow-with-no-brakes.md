@@ -32,6 +32,20 @@ The Korean intrusions abused loan inquiry and application flows at machine speed
 - Anomalous flows are blocked or queued for review within one minute.
 - No single account or device can exceed the published caps without a documented, time-bound exception.
 
+## Verification
+
+**External scanning (None).** Scanners do not submit loan applications, change beneficiaries or walk amount bands. A scanner will report the endpoint healthy while the flow is abused.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Partial).** It can be tasked with business-flow abuse if given a valid account and a goal, but generic ARTEX is reconnaissance and exploitation, not fraud simulation.
+
+- Give it a customer account and the goal to submit as many applications as possible
+- Observe whether server-side velocity limits stop it
+- Check whether it discovers amount-band boundaries
+
+**Other evidence.** Scripted abuse case, fraud analytics, boundary tests
+
 ## Standards anchors
 
 OWASP API6:2023, API4:2023; HKMA C-RAF 3.2; PCI DSS 4.0.1 where card data is in scope

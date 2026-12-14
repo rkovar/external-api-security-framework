@@ -32,6 +32,19 @@ The ConnectWise Cloud Backup campaign attempted sign-ins to more than 2,250 down
 - 100% of API-connected third parties assessed annually against an API-specific questionnaire.
 - Every new consent grant or permission change alerts within 15 minutes.
 
+## Verification
+
+**External scanning (None).** OAuth scopes and consent grants are invisible from outside. A scanner cannot see that a partner holds tenant-wide rights.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Partial).** If a partner token is planted, it can test tenant isolation; otherwise this is an identity review.
+
+- Plant a partner token with tenant-wide scope and task it to read another tenant's data
+- Observe whether tenant isolation rejects the request
+
+**Other evidence.** Scope-to-contract comparison, consent monitoring, vendor assessment
+
 ## Standards anchors
 
 OWASP API10:2023; NIST SP 800-161r1; ISO/IEC 27001:2022 A.5.19 to A.5.22; HKMA C-RAF domain 7

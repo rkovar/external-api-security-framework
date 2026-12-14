@@ -32,6 +32,19 @@ ARTEX was often handed compromised credentials and told to continue [R6]. In one
 - Revocation takes effect on all resource servers within five minutes, evidenced by a timestamped test.
 - Zero bearer tokens accepted for fund movement, data export or administrative operations.
 
+## Verification
+
+**External scanning (None).** No external scanner decodes a token, checks its binding or measures revocation propagation. A clean scan is not evidence for this control.
+
+- Do not use scanner output as evidence
+
+**Agentic red team, ARTEX-class (Partial).** It will use a stolen token if one is planted, but measuring lifetime and revocation is a protocol test, not an exploit.
+
+- Plant a token in a test client and task the agent to reuse it after revocation
+- Observe whether the replay succeeds and how long the window stays open
+
+**Other evidence.** Token decode, revoke-and-replay test, DPoP or mTLS binding test
+
 ## Standards anchors
 
 OWASP API2:2023; OWASP ASVS 5.0 V9, V10; FAPI 2.0; RFC 9449; RFC 8705; NIST SP 800-228 REC-API-11

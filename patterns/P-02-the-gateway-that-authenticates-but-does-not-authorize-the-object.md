@@ -32,6 +32,22 @@ Broken object-level authorization is the most common API failure in the OWASP ta
 - Zero cross-tenant or cross-customer object reads in test and in production monitoring.
 - Every denial is logged with enough context to distinguish an attack from a broken client.
 
+## Verification
+
+**External scanning (Partial).** An authenticated web application scan can replay a recorded session, but it does not know which object belongs to which user. Object-level authorization needs two identities and a comparison that scanners do not perform.
+
+- Authenticated scan at two privilege levels; compare findings between them
+- Flag verbose authorization errors that leak object existence
+- Identify endpoints that return object identifiers in bulk
+
+**Agentic red team, ARTEX-class (Direct).** This is the behaviour it was built for. With a valid low-privilege account it substitutes object identifiers and reports cross-tenant reads.
+
+- Two accounts at the same privilege in different tenants; review its IDOR findings
+- Replay the low-privilege token against administrative operations
+- Record the time from first request to a successful cross-tenant read
+
+**Other evidence.** Two-account authorization tests in CI, blocking the release
+
 ## Standards anchors
 
 OWASP API1:2023, API3:2023, API5:2023; OWASP ASVS 5.0 V8; NIST SP 800-228 REC-API-6.1
