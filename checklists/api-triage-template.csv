@@ -1,0 +1,1 @@
+api_id,api_name,owner,environment,data_classification,check_1_registered,check_2_gateway,check_3_authenticated,check_4_object_authz,check_5_token_lifetime,check_6_rate_limits,check_7_schema,check_8_logging,check_9_dependencies,check_10_test_evidence,red_count,amber_count,overall_rag,next_action,target_date,notes

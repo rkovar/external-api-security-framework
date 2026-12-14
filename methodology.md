@@ -54,6 +54,12 @@ Five methods are used across the pattern catalogue. Each proves a different kind
 
 **Labels.** *Direct* means the method can produce primary evidence for that pattern. *Partial* means it produces supporting evidence or finds symptoms, not the control itself. *None* means it cannot see the control, and a clean result from that method is not evidence.
 
+### Commercial off-the-shelf software
+
+For COTS the unit of assurance is the deployment, not the source. The institution cannot test the vendor's code, so the evidence comes from four places: configuration against a hardening benchmark, version and patch level against vendor advisories, the integration configuration (SSO, OAuth scopes, API keys), and the vendor's attestations. The vendor assurance checklist in `cots/vendor-assurance-checklist.md` covers these.
+
+The pattern cards remain written for bespoke code. For COTS, read the test column as a configuration check, and apply the two-account authorization tests only to the integration points the institution controls. A vendor appliance that passes its CIS benchmark can still be integrated with a wildcard redirect URI or an unsigned assertion; that is where the institution's risk sits, and it is not visible in the vendor's own assurance report.
+
 ### Limitations
 
 The framework has no access to the institution's estate. The current-state column in the register is blank by design; the assessment is the institution's to make. Incident details are drawn from public reporting, and attributions are the reporters', not this document's. Control statements are design requirements, not a compliance attestation, and a green control matrix is not evidence that the control operates.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2 — 14 December 2026
+
+- Added the API triage checklist: ten checks, red/amber/green, about 30 minutes per API, written as an assessment overlay on existing internal standards rather than a new standard. Added an empty CSV template.
+- Added the operating model: decision rights, proposed domain owners and the application manifest schema. Manifest data is pending the tooling goal and is not invented here.
+- Added the commercial off-the-shelf section to the methodology and a vendor assurance checklist covering deployment, integration and attestation.
+- Added the two-page regulator summary as a separate, completion-ready file.
+- Added the year-one deferral statement to the implementation sequence: Advanced controls only where justified, full assessment only for high-risk APIs.
+
 ## v1.1 — 14 December 2026
 
 - Added a verification block to every pattern card: what external scanning (Tenable-class) can evidence, what an ARTEX-class red team can test, and the non-scan evidence for the rest.

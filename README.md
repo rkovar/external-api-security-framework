@@ -2,7 +2,7 @@
 
 Working repository for the external API security control framework, the pattern catalogue and the HKMA/ARTEX response.
 
-**Status:** v1.1, 14 December 2026  |  **Classification:** Internal  |  **Owner:** Cyber Security Architecture
+**Status:** v1.2, 14 December 2026  |  **Classification:** Internal  |  **Owner:** Cyber Security Architecture
 
 ## The argument in one paragraph
 
@@ -18,6 +18,11 @@ The HKMA circular of 2 June 2026 asks authorised institutions to test whether th
 | `register/controls.csv` | The 82 controls with every field: statement, standards mapping, guidance, evidence, test, owner, frequency and KRI | Filtering, sorting, importing into a GRC tool |
 | `register/External_API_Security_Control_Matrix.xlsx` | The same register with assessment columns (current state, gap, target date, notes), data validation and charts | Running the current-state assessment with control owners |
 | `register/field-definitions.md` | Definitions for every column in the CSV | Avoiding ambiguity when the register is populated |
+| `checklists/API-Triage-Checklist.md` | Ten checks, red/amber/green, about 30 minutes per API, written as an overlay on existing internal standards | Triaging the estate before the full assessment |
+| `checklists/api-triage-template.csv` | Empty template, one row per API | Recording triage results |
+| `governance/operating-model.md` | Decision rights, proposed domain owners and the application manifest schema | Answering who decides what; manifests are pending the tooling goal |
+| `cots/vendor-assurance-checklist.md` | Deployment, integration and attestation checks for commercial software | Assessing COTS and SaaS |
+| `regulator/regulator-summary.md` | Two-page supervisory summary, completion-ready | Preparing for an HKMA conversation |
 | `sources/references.md` | 29 numbered sources with publisher, date, URL and what each supports | Checking a citation or building a reading list |
 | `sources/source-notes.md` | Working notes on the key sources and what was verified | Auditing the evidence behind a claim |
 | `diagrams/` | Figure 1 as Mermaid source and PNG | Editing or reusing the architecture diagram |

@@ -1,6 +1,6 @@
 # External API Security: Control Framework and HKMA Response
 
-**Version 1.1  |  14 December 2026  |  Cyber Security Architecture**
+**Version 1.2  |  14 December 2026  |  Cyber Security Architecture**
 
 | Field | Value |
 |---|---|
@@ -218,6 +218,12 @@ Five methods are used across the pattern catalogue. Each proves a different kind
 **How to use ARTEX-class tooling.** It is an adversarial test harness, not a scanner. Run it only under written rules of engagement, with an explicit scope file, test accounts, time limits, data-handling rules and a stop condition. It is useful for four things: discovering endpoints that are not in the register, testing object authorization with two accounts in different tenants, acting as a purple-team trigger to measure detection and containment, and testing whether the penetration-test scope actually covers the periphery. It cannot judge business impact, it cannot test controls outside its scope, and its output needs human interpretation. ARTEX was removed from its public repository in October 2026; use a maintained fork and verify its provenance before running it in a bank environment.
 
 **Labels.** *Direct* means the method can produce primary evidence for that pattern. *Partial* means it produces supporting evidence or finds symptoms, not the control itself. *None* means it cannot see the control, and a clean result from that method is not evidence.
+
+### Commercial off-the-shelf software
+
+For COTS the unit of assurance is the deployment, not the source. The institution cannot test the vendor's code, so the evidence comes from four places: configuration against a hardening benchmark, version and patch level against vendor advisories, the integration configuration (SSO, OAuth scopes, API keys), and the vendor's attestations. The vendor assurance checklist in `cots/vendor-assurance-checklist.md` covers these.
+
+The pattern cards remain written for bespoke code. For COTS, read the test column as a configuration check, and apply the two-account authorization tests only to the integration points the institution controls. A vendor appliance that passes its CIS benchmark can still be integrated with a wildcard redirect URI or an unsigned assertion; that is where the institution's risk sits, and it is not visible in the vendor's own assurance report.
 
 ### Limitations
 
@@ -1486,6 +1492,8 @@ The sequence is ordered by threat reduction per unit of effort. It is not ordere
 **3 to 12 months: systematise.** Migrate Phase III and IV open APIs to FAPI 2.0. Put security gates on every API repository. Deploy behavioural throttling and deception assets. Automate containment. Establish agent identity, delegation and MCP governance.
 
 **12 to 24 months: optimise.** Move to continuous control monitoring with automated evidence. Run the agentic exercise annually. Integrate API controls into the PCICSO security management plan, risk assessment and audit cycle.
+
+**Deliberate deferrals.** The 7 Advanced controls are not in year-one scope except where a high-risk API or an agent use case justifies them. The full 82-control assessment is applied to high-risk APIs; the rest of the estate is assessed with the ten-check triage checklist in `checklists/API-Triage-Checklist.md`. This is a phasing decision, not a reduction in the standard: the Baseline remains mandatory for every external API, and the Advanced controls remain the target for the highest-risk estate.
 
 The sequencing has a dependency that is easy to miss. FAPI 2.0 migration depends on the identity provider supporting PAR and DPoP, and on partner clients being able to implement them. Start the identity-provider work in the first 90 days even though the migration completes later, or the 3-to-12-month milestone will slip.
 
