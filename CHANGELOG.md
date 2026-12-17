@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3 — 17 December 2026
+
+- Added four MFA-for-API pattern cards: P-19 The factor that lives with the workload; P-20 The MFA that stops at the login page; P-21 The phishing that MFA does not stop; P-22 The push prompt that never stops. The catalogue now has 22 patterns.
+- Added `patterns/MFA-api-access.md`: a crosswalk of the 14 MFA anti-patterns to cards, the five claims C1 to C5, a wrong-pattern/right-pattern table and a standards-separation table. Seven of the 14 anti-patterns map to existing cards (P-02, P-03, P-14, P-15); no new control was needed.
+- Added 20 sources (R30 to R49): NIST SP 800-63B-4, RFCs 9470, 6749, 6750 and 8252, CISA phishing-resistant MFA guidance, Microsoft research and documentation, AWS IAM documentation, Huntress, Uber's incident statement, GitGuardian and SC Media. Reused existing RFC 9700 (R26), ASVS 5.0 (R14) and OWASP API Top 10 (R13). Source count: 49.
+- No change to the 82 controls or the maturity split. The MFA cards map to existing controls API-02.4, API-03.1 to API-03.8, API-09.4, API-09.5, API-10.5 and API-12.6.
+- Verification labels: P-19 is Partial/Partial; P-20 and P-21 are None/Partial; P-22 is None/None. Across 22 patterns, four are directly scan-verifiable, seven partially and 11 not at all; eight are directly testable by an ARTEX-class red team.
+- Expanded the grading definitions for this version: grade A now includes official government guidance (CISA), and grade B now includes first-party vendor research and vendor documentation (Microsoft Learn, AWS documentation, Huntress, GitGuardian) as well as incident reporting. All facts in the new cards trace to A or B sources; SC Media (C) is used for a publication date only.
+- Updated the pattern index, the FRAMEWORK.md pattern catalogue, the verification-methods table, the README numbers and the methodology.
+- FRAMEWORK.md and the cards are generated files in this repository. The edits were made in the same form the generator produces. If the generator lives elsewhere, the pattern data and reference register must be updated there before the next rebuild.
+
 ## v1.2 — 14 December 2026
 
 - Added the API triage checklist: ten checks, red/amber/green, about 30 minutes per API, written as an assessment overlay on existing internal standards rather than a new standard. Added an empty CSV template.

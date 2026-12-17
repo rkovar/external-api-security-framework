@@ -1,6 +1,6 @@
 # External API Security: Control Framework and HKMA Response
 
-**Version 1.2  |  14 December 2026  |  Cyber Security Architecture**
+**Version 1.3  |  17 December 2026  |  Cyber Security Architecture**
 
 | Field | Value |
 |---|---|
@@ -10,7 +10,7 @@
 | Companion artefacts | `register/` (control matrix and CSV, 82 controls with assessment columns); `diagrams/` (Figure 1 source and render) |
 | Review cycle | Quarterly, and on any material change to HKMA guidance or the external attack surface |
 
-*Generated 14 December 2026 from the control register, pattern catalogue and reference register. Edits made to this file will be overwritten on rebuild; edit the sources and regenerate.*
+*Generated 17 December 2026 from the control register, pattern catalogue and reference register. Edits made to this file will be overwritten on rebuild; edit the sources and regenerate.*
 
 ---
 
@@ -179,15 +179,15 @@ Sources were excluded if they were unattributed, undated, marketing material, or
 
 | Grade | Source type | Use in this framework |
 |---|---|---|
-| A | Primary regulatory text, standards documents, RFCs | Normative control requirements and anchors |
-| B | First-party incident reporting (FBI, vendor incident response) | Threat behaviour, exploited weaknesses, real-world examples |
+| A | Primary regulatory text, official government guidance, standards documents, RFCs | Normative control requirements and anchors |
+| B | First-party reporting: incident reporting, vendor research and vendor documentation (FBI, vendor incident response, Microsoft Learn, AWS documentation) | Threat behaviour, exploited weaknesses, real-world examples, vendor design limits |
 | C | Secondary analysis, legal commentary, press | Interpretation only; never the sole basis for a control |
 
 Every factual claim in a pattern card traces to an A or B source. Where a statement is a design judgement rather than a sourced fact, it is written as a recommendation ("should", "the recommendation is"), not as a finding.
 
 ### Derivation logic
 
-The framework was derived in one direction: threat behaviour, then failure mode, then control, then test, then evidence. The threat behaviour came from the ARTEX reporting and the OWASP taxonomy. The failure modes became the 18 patterns. The controls came from the standards, not from invention; where a standard did not cover an observed weakness, the control was extended and the change recorded.
+The framework was derived in one direction: threat behaviour, then failure mode, then control, then test, then evidence. The threat behaviour came from the ARTEX reporting and the OWASP taxonomy. The failure modes became the 22 patterns. The controls came from the standards, not from invention; where a standard did not cover an observed weakness, the control was extended and the change recorded.
 
 One such extension is API-03.1. The register originally covered OAuth 2.1 and FAPI 2.0 but had no requirement for SAML assertion validation, even though unsigned SAML assertions are on the FBI's list of exploited weaknesses [R6]. The control statement was extended to cover signature validation, audience and recipient checks, and replay protection, with the OWASP SAML Security Cheat Sheet as the anchor [R27]. The change is recorded in the changelog.
 
@@ -208,12 +208,12 @@ Five methods are used across the pattern catalogue. Each proves a different kind
 | Method | What it proves | Typical instruments | Patterns where it is primary |
 |---|---|---|---|
 | Scan | Exposure, configuration, known vulnerabilities and some injection classes | External ASM, authenticated DAST, CIS and STIG policy audit | P-01, P-06, P-07, P-11 |
-| Automated test | Code behaviour under controlled conditions: authorization, token lifetime, schema | CI authorization tests, protocol tests, fuzzers | P-02, P-03, P-05, P-12, P-13, P-17 |
-| Manual review | Design, configuration and governance artefacts | Architecture review, configuration review, register sampling | P-08, P-15, P-18 |
+| Automated test | Code behaviour under controlled conditions: authorization, token lifetime, schema | CI authorization tests, protocol tests, fuzzers | P-02, P-03, P-05, P-12, P-13, P-17, P-19, P-20 |
+| Manual review | Design, configuration and governance artefacts | Architecture review, configuration review, register sampling | P-08, P-15, P-18, P-19, P-20, P-21, P-22 |
 | Attestation | Vendor and third-party claims | SOC 2 Type II, ISO 27001, penetration test summary, SBOM and VEX | P-08 (vendor half) |
 | Exercise | Detection, containment and response under realistic attack | ARTEX-class red team, purple team, tabletop | P-10, P-14, P-16 |
 
-**What external scanning can evidence.** A Tenable-class stack is genuinely good at four things: attack surface discovery, configuration compliance, known-vulnerability matching and a slice of authenticated DAST. It supports the inventory and configuration controls directly, and for commercial off-the-shelf software it is often the only independent evidence available. It cannot see authorization semantics, token behaviour, business logic, detection or supply chain. Across the 18 patterns, four are directly scan-verifiable, six partially and eight not at all. Across the 82 controls, roughly 15 get meaningful scanner evidence and fewer than 10 can be closed by a scanner alone. Those figures are estimates; they are the reason the verification label is per pattern rather than a single programme-wide claim.
+**What external scanning can evidence.** A Tenable-class stack is genuinely good at four things: attack surface discovery, configuration compliance, known-vulnerability matching and a slice of authenticated DAST. It supports the inventory and configuration controls directly, and for commercial off-the-shelf software it is often the only independent evidence available. It cannot see authorization semantics, token behaviour, business logic, detection or supply chain. Across the 22 patterns, four are directly scan-verifiable, seven partially and 11 not at all. Across the 82 controls, roughly 15 get meaningful scanner evidence and fewer than 10 can be closed by a scanner alone. Those figures are estimates; they are the reason the verification label is per pattern rather than a single programme-wide claim.
 
 **How to use ARTEX-class tooling.** It is an adversarial test harness, not a scanner. Run it only under written rules of engagement, with an explicit scope file, test accounts, time limits, data-handling rules and a stop condition. It is useful for four things: discovering endpoints that are not in the register, testing object authorization with two accounts in different tenants, acting as a purple-team trigger to measure detection and containment, and testing whether the penetration-test scope actually covers the periphery. It cannot judge business impact, it cannot test controls outside its scope, and its output needs human interpretation. ARTEX was removed from its public repository in October 2026; use a maintained fork and verify its provenance before running it in a bank environment.
 
@@ -493,9 +493,11 @@ An 82-control matrix is itself a coverage artefact, which is the thing the openi
 
 ## The pattern catalogue
 
-The control framework describes what should exist. The pattern catalogue describes what goes wrong when it does not, in the form the team will actually encounter it: a configuration, a real intrusion, a test and a threshold. The 18 cards below are the operational view of the 82 controls. Each maps to three to seven controls and to a public source.
+The control framework describes what should exist. The pattern catalogue describes what goes wrong when it does not, in the form the team will actually encounter it: a configuration, a real intrusion, a test and a threshold. The 22 cards below are the operational view of the 82 controls. Each maps to three to seven controls and to a public source.
 
-Each card carries a verification block with two explicit labels. **External scanning** records what a Tenable-class stack can evidence: exposure, configuration, known vulnerabilities and a slice of DAST. **Agentic red team** records what an ARTEX-class tool can test when it is scoped and authorised. Both use the same scale: Direct, Partial or None. Four of the 18 patterns are directly scan-verifiable and eight are directly testable by an ARTEX-class red team, which is a useful corrective to the assumption that a green scanner dashboard covers the estate.
+The MFA-for-API crosswalk (`patterns/MFA-api-access.md`) maps the 14 MFA anti-patterns to cards and records the five claims behind the phrase.
+
+Each card carries a verification block with two explicit labels. **External scanning** records what a Tenable-class stack can evidence: exposure, configuration, known vulnerabilities and a slice of DAST. **Agentic red team** records what an ARTEX-class tool can test when it is scoped and authorised. Both use the same scale: Direct, Partial or None. Four of the 22 patterns are directly scan-verifiable and eight are directly testable by an ARTEX-class red team, which is a useful corrective to the assumption that a green scanner dashboard covers the estate.
 
 | ID | Pattern | Domain | External scan | ARTEX red team | Controls |
 |---|---|---|---|---|---|
@@ -517,6 +519,10 @@ Each card carries a verification block with two explicit labels. **External scan
 | P-16 | The pen test that tests the flagship | API-12 | Partial | Direct | API-12.2, API-12.3, API-12.4 |
 | P-17 | The change that bypasses review | API-02 | Partial | Partial | API-02.2, API-02.7, API-01.4, API-12.1 |
 | P-18 | The data you did not need to return | API-06 | Partial | Partial | API-06.2, API-04.3, API-06.4, API-07.2 |
+| P-19 | The factor that lives with the workload | API-03 | Partial | Partial | API-02.4, API-03.4, API-03.5, API-03.6, API-03.7 |
+| P-20 | The MFA that stops at the login page | API-03 | None | Partial | API-03.1, API-03.3, API-03.8 |
+| P-21 | The phishing that MFA does not stop | API-03 | None | Partial | API-03.1, API-03.2, API-03.3, API-09.4, API-10.5 |
+| P-22 | The push prompt that never stops | API-03 | None | None | API-03.8, API-09.4, API-09.5, API-12.6 |
 
 ### How to read a card
 
@@ -1363,6 +1369,200 @@ The anti-pattern is the observable failure. The real-world case is why it is not
 ---
 
 
+### P-19 The factor that lives with the workload
+
+**Domain:** API-03 Identity, authentication and non-human identity  
+**Controls:** API-02.4, API-03.4, API-03.5, API-03.6, API-03.7
+
+**The anti-pattern.** A policy says "MFA for all accounts", so it is applied to service accounts and CI jobs. The implementation puts a TOTP seed in a CI variable, a Kubernetes secret or a password manager and gives it to the workload, or copies it to every engineer on the team. A second variant calls an API key plus a TOTP seed, or a client secret plus a shared HMAC key, "two-factor API access". There is no human to answer a prompt, the seed travels with the workload, and possession by any holder satisfies the factor.
+
+**The real-world case.** Microsoft's workload identity guidance states that workload identities "can't perform multifactor authentication" and that they "need to store their credentials or secrets somewhere" [R40]. AWS's MFA-protected API access is narrower than its name: it requires temporary credentials obtained through `AssumeRole` or `GetSessionToken` with an MFA code and device identifier, and long-term access keys, root credentials, U2F security keys and federated users cannot use it [R46]. GitGuardian counted 28.65 million new hardcoded secrets in public GitHub commits in 2025, and over 64% of secrets it confirmed valid in 2022 were still valid in January 2026 [R48]. Those are vendor-reported counts from public-repository scanning, so they are a lower bound for what exists inside private environments. A TOTP seed stored beside the API key is one more secret in that count.
+
+**Target configuration.**
+
+- Do not give a non-human identity an authenticator. Workloads use workload identity federation, mutual TLS or platform-managed identities with credentials the platform issues and rotates.
+- Remove shared TOTP seeds from CI variables, secret stores and password managers. Per-person authenticators belong to people, not to pipelines or teams.
+- Keep workload credentials short-lived, consistent with API-03.7 (24 hours or less), and scope each to a single API and environment.
+- Use API keys only as client identifiers, never as user authentication. Use the client credentials grant only for confidential clients [R32].
+- If a human must approve a workload credential, make the approval a step-up authentication for that human. Do not hand the factor to the workload.
+- When the goal is to make a stolen token less useful, use sender-constrained tokens and call that what it is. "MFA for an API key" is a category label, not a control.
+
+**How to test.**
+
+- Export every authenticator registered in the identity provider and match it to the identity inventory. Any authenticator on a service account, CI runner or bot is a finding.
+- Search repositories, history, CI variable stores and secret vaults for TOTP seeds, shared HMAC keys and duplicated secrets. Block the build on a high-confidence match.
+- Authenticate as a service account with a TOTP generated from the stored seed and confirm that it works without any human action.
+- Attempt the password grant and confirm the token endpoint rejects it [R26].
+- Check that a client credentials request is accepted only from a confidential client.
+
+**What success looks like.**
+
+- Zero authenticators registered to non-human identities.
+- 100% of workload credentials are federated, mTLS-bound or platform-managed, and 24 hours or less.
+- Zero TOTP seeds or shared secrets in code, configuration, CI variables or shared vaults.
+- 100% of secret scans run on every merge and block release on a critical finding.
+
+**Verification: external scanning (Partial).** Secret scanning finds TOTP seeds and hardcoded credentials in repositories and CI stores. It cannot see whether a seed is registered as a factor or who holds a copy.
+
+- Run secret scanning across every repository, including full history and CI configuration
+- Match every match against the authenticator inventory
+
+**Verification: agentic red team, ARTEX-class (Partial).** It will use a planted seed or credential if one is supplied, but it cannot judge whether the workload design is wrong.
+
+- Plant a TOTP seed in a test client and task the agent to authenticate as the service account
+- Confirm whether the login succeeds without a human
+
+**Other evidence.** Authenticator inventory reconciliation, credential issuance audit, client-type test
+
+**Standards anchors.** OWASP API2:2023; OWASP ASVS 5.0 V6, V9; RFC 6749 section 4.4; NIST SP 800-228 REC-API-11; NIST SP 800-63B-4
+
+---
+
+### P-20 The MFA that stops at the login page
+
+**Domain:** API-03 Identity, authentication and non-human identity  
+**Controls:** API-03.1, API-03.3, API-03.8
+
+**The anti-pattern.** The identity provider enforces MFA on the interactive sign-in page, so the API is assumed to be protected. The API accepts any token the provider issues. A mobile app posts a username and password to the token endpoint, a mail client uses basic authentication, an embedded webview stores the password, and a password reset or MFA enrolment flow accepts a weaker proof than login. The resource server never checks whether the token came from an MFA session, a single-factor session or a client credentials grant. A federated identity carries an MFA claim into a different trust boundary that cannot verify it.
+
+**The real-world case.** RFC 9700 says the resource owner password grant "MUST NOT be used" and is "not designed to work with two-factor authentication" [R26]. ASVS 5.0 requires every authentication pathway to be documented and to enforce consistent strength; a single undocumented path fails the requirement [R14]. RFC 8252 forbids embedded user-agents for native apps, because the host app can record keystrokes and copy session cookies [R34]. Microsoft says enforcing MFA "isn't simple or, in some cases, possible" while basic authentication remains enabled, and has disabled basic authentication in all Exchange Online tenants [R39]. AWS documents that for `AssumeRoleWithWebIdentity` and `AssumeRoleWithSAML`, "AWS cannot determine whether that provider required MFA", and that after `AssumeRole` "no further MFA checks are made" [R46]. RFC 9470 notes that `acr` and `auth_time` are fixed at authentication time, so a refresh token cannot upgrade or downgrade the authentication event [R31].
+
+**Target configuration.**
+
+- Use one identity provider and one flow per client type: browser-based authorization code with PKCE for native and single-page apps, and confidential clients for server-side services. Prohibit the password grant and the implicit flow [R26].
+- Block legacy and basic authentication protocols. Remove embedded webviews; native apps use an external user-agent [R34].
+- Document every authentication pathway, including reset, enrolment and recovery, and apply the same strength and rate limits as login [R14].
+- Assert the authentication context in the token (`acr`, `amr`, `auth_time`) and enforce it at the resource server when the operation needs it. If the context is absent, assume the minimum strength [R14].
+- When the context is insufficient, use the step-up challenge defined by RFC 9470 (`insufficient_user_authentication` with `acr_values` or `max_age`) rather than accepting the token [R31].
+- For federation, enforce MFA in the trusting account's trust policy, restrict MFA-device management in the trusted account, keep session durations short and prefer workload federation to user federation for machines [R46].
+
+**How to test.**
+
+- Build a map of authentication methods per API client. Any client using the password grant, basic authentication or a webview is a finding.
+- Capture a token issued by a legacy or single-factor path and replay it against a high-risk operation. The API must reject it.
+- Decode live tokens and record `acr`, `amr` and `auth_time`. Confirm that sensitive operations reject tokens that lack them.
+- Assume a federated role without MFA and check whether the trust policy allows it.
+- Test reset and enrolment endpoints for a weaker proof than login.
+
+**What success looks like.**
+
+- 100% of authentication pathways are documented, inventoried and enforce the same strength.
+- Zero password-grant, implicit-flow, basic-authentication or embedded-webview paths.
+- 100% of high-risk API operations reject tokens without an acceptable authentication context.
+- 100% of federated paths pass a trust-policy test for MFA provenance.
+
+**Verification: external scanning (None).** A scanner sees endpoints, not which flow issued a token or what the token asserts.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** It can find alternate authentication paths and legacy grants with test accounts, but it cannot judge whether the resource server enforces the authentication context.
+
+- Enumerate client registrations and token endpoints, then try the password grant, basic authentication and device-code flow with a test account
+- Capture a low-strength token and replay it against a sensitive operation
+
+**Other evidence.** Authentication-path inventory, token decode, step-up test, trust-policy test
+
+**Standards anchors.** OWASP API2:2023; OWASP ASVS 5.0 V6, V9, V10; RFC 9700; RFC 9470; RFC 8252; NIST SP 800-228 REC-API-11; NIST SP 800-63B-4
+
+---
+
+### P-21 The phishing that MFA does not stop
+
+**Domain:** API-03 Identity, authentication and non-human identity  
+**Controls:** API-03.1, API-03.2, API-03.3, API-09.4, API-10.5
+
+**The anti-pattern.** The team has MFA and treats phishing as covered. Three variants survive the prompt. In the first, the attacker steals an access or refresh token after the user has authenticated and replays it. In the second, the user consents to a malicious OAuth application, which then has account-level access to data without needing an organisational account. In the third, the user completes MFA on a legitimate device-code page while the attacker polls the token endpoint and collects the tokens. Phishing-resistant MFA does not help in the third variant: the user authenticates on a genuine page, and the attacker receives the tokens.
+
+**The real-world case.** Microsoft's token theft playbook describes tokens replayed "even if that user has satisfied multifactor authentication" [R41]. Its illicit-consent guidance says "Normal remediation steps (for example, resetting passwords or requiring multifactor authentication (MFA)) aren't effective against this type of attack" [R43]. Microsoft Threat Intelligence reports Storm-2372 conducting device-code phishing since August 2024, with no vulnerability in its code: the attacker only has to request a device code and persuade the victim to enter it [R37]. Huntress found that Azure's implementation exposes a family of public client IDs and lets the attacker choose the client and resource, including the Microsoft Authentication Broker client ID that can lead to a Primary Refresh Token [R38]. Microsoft's February 2025 update reports that the actor began using that client ID and registering actor-controlled devices [R37].
+
+**Target configuration.**
+
+- Sender-constrain access tokens with DPoP or mutual TLS so that a stolen token cannot be replayed from another client. Shorten access-token lifetimes, rotate refresh tokens on use and detect refresh token reuse [R26].
+- Audience-restrict tokens and keep them out of URLs. Use short-lived bearer tokens only where sender constraining is not supported [R33].
+- Bind sign-in sessions to registered devices where the platform and application support it, such as Token Protection [R42].
+- Restrict user consent to OAuth applications, route high-privilege scopes through an admin consent workflow, govern the app inventory, review consent grants weekly in large tenants and revoke unused grants [R43].
+- Block the device-code flow except where a genuine input-constrained device needs it. Restrict the scopes and client IDs it can request, apply sign-in risk policies and revoke refresh tokens when there is suspicion [R37].
+- Alert on device-code sign-ins, unusual client IDs, device registrations close in time to token issuance, consent grants, MFA enrolment changes and non-interactive sign-ins [R37] [R41].
+
+**How to test.**
+
+- Decode a live token and record its lifetime, audience and binding; replay it from a different client and IP. A DPoP- or mTLS-bound token must fail.
+- In a test tenant, attempt to consent a test application requesting mail and file scopes. Confirm that the consent policy blocks it or routes it to admin approval.
+- Attempt the device-code flow with a non-allow-listed client ID and with a high-privilege scope. Confirm that both are refused.
+- Review the consent-grant audit for `AllPrincipals` grants, admin consent and non-Microsoft applications.
+- Stop the identity provider from sending sign-in events to the SIEM for one test account and confirm the gap is alerted.
+
+**What success looks like.**
+
+- 100% of high-risk tokens are sender-constrained and audience-restricted.
+- Zero device-code sign-ins except for allow-listed client IDs and scopes.
+- 100% of refresh tokens rotate on use, with reuse detection enabled.
+- 100% of consent grants are reviewed weekly, or require admin approval before grant.
+- Alerts fire within five minutes on token replay, new device registration, consent grant and MFA method change.
+
+**Verification: external scanning (None).** Scanners see no tokens, consent grants or device-code configuration.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (Partial).** A red team can simulate device-code and consent attacks in a test tenant, but it cannot test the production consent and risk policies.
+
+- Run the device-code flow against a test identity with an allow-listed and a non-allow-listed client
+- Request consent for a test application and record whether policy or monitoring catches it
+
+**Other evidence.** Token replay test, consent-grant audit, device-code configuration review, red-team phishing exercise under written rules of engagement
+
+**Standards anchors.** OWASP API2:2023; OWASP ASVS 5.0 V6, V9, V10; RFC 9700; RFC 6750; RFC 9449; RFC 8705; NIST SP 800-228 REC-API-11
+
+---
+
+### P-22 The push prompt that never stops
+
+**Domain:** API-03 Identity, authentication and non-human identity  
+**Controls:** API-03.8, API-09.4, API-09.5, API-12.6
+
+**The anti-pattern.** The second factor is chosen for adoption rather than resistance to attack: SMS or voice OTP as the default, email OTP, push without number matching, or a legacy MFA server whose version does not support number matching. Push prompts have no rate limit and no risk-based blocking. An attacker who knows the password repeatedly triggers prompts until the user approves one, then moves to other accounts with elevated permissions. A tenant believes it has number matching while a remote-access path still uses the legacy Approve/Deny prompt.
+
+**The real-world case.** Uber's official account describes a contractor whose password was likely bought after malware on a personal device. The attacker "repeatedly tried to log in", the contractor received a two-factor approval request each time, and "eventually, however, the contractor accepted one". The attacker then reached other employee accounts with elevated permissions [R47]. NIST SP 800-63B-4 lists authentication fatigue as an attack in which an attacker causes repeated authentication requests to be sent to get the subscriber to approve. It says out-of-band verifiers that send push notifications should limit the rate or total number of prompts since the last successful authentication. It treats SMS and PSTN out-of-band as restricted authenticators, and OTP and out-of-band codes as not phishing-resistant [R30]. ASVS 5.0 requires rate limiting for push notifications to prevent push bombing, with number matching as an additional mitigation [R14]. CISA's table places FIDO/WebAuthn and PKI as resistant to phishing, push bombing, SS7 and SIM swap. App-based OTP and push with number matching resist push bombing but not phishing, and SMS and voice are a last resort [R35]. Microsoft's number matching documentation says number matching is enabled for all Authenticator push notifications. It then lists exceptions: older AD FS adapter versions and older NPS extension versions show the Approve/Deny experience, and number matching is not enforced with Azure MFA Server [R44]. Microsoft's study of accounts with suspicious activity found failure rates in its leaked-credential sample of 1.66% for SMS, 0.99% for Authenticator OTP and 0.97% for Authenticator push [R36]. That study is observational and its population already used MFA, so it does not make SMS useless. CISA's position that any MFA is better than no MFA remains true [R35].
+
+**Target configuration.**
+
+- Use FIDO2/WebAuthn security keys and passkeys for phishing resistance, and PKI-based methods where the organisation already has them [R35].
+- Use number matching as an interim step for push, and restrict SMS and voice to allow-listed cases with risk monitoring [R30].
+- Limit the rate or total number of push prompts sent to a user since the last successful authentication, and block or lock the account on repeated denials [R30] [R14].
+- Inventory the method mix per user and tenant. Inventory AD FS, NPS and MFA server versions, and measure number-matching coverage per authentication path [R44].
+- Give users a way to report an unexpected prompt instead of approving it. Alert on prompts that are denied and then approved.
+- Report prompts per user per minute and the method mix as KRIs (API-12.6).
+
+**How to test.**
+
+- Sample the registered methods across tenants and users, and record SMS, voice and email OTP usage for high-risk roles.
+- Check the version of every AD FS, NPS and MFA server deployment. Any path showing the legacy Approve/Deny prompt is a finding.
+- Trigger repeated prompts for a test identity and confirm that the limit blocks further prompts and alerts the SOC.
+- Search the SIEM for prompts denied and then approved within the same session.
+- Attempt push bombing against a test account under written rules of engagement.
+
+**What success looks like.**
+
+- 100% of high-risk users have a phishing-resistant factor.
+- 100% of push prompts use number matching, and no path shows the legacy Approve/Deny prompt.
+- 100% of push paths enforce a prompt rate limit.
+- Zero SMS or voice factors as the default for high-risk roles.
+- Prompts denied and then approved are alerted within five minutes.
+
+**Verification: external scanning (None).** No scanner sees the factor type, the prompt behaviour or the version of an MFA server.
+
+- Do not use scanner output as evidence
+
+**Verification: agentic red team, ARTEX-class (None).** It can trigger prompts for a test identity, but it cannot judge whether the factor choice is adequate for the organisation.
+
+- Do not use a red-team pass as evidence of factor strength
+- Use it only to confirm that the test identity's rate limit works
+
+**Other evidence.** Identity provider method inventory, AD FS and NPS version inventory, number-matching coverage report, prompt-rate test
+
+**Standards anchors.** OWASP API2:2023; OWASP ASVS 5.0 V6; NIST SP 800-63B-4; CISA Implementing Phishing-Resistant MFA
+
+---
 ## How the controls interrupt an ARTEX-style intrusion
 
 The threat-mapping table is the shortest test of whether the framework is aimed at the right problem. If most interrupting controls are Advanced, the framework is a maturity project. If most are Baseline, it is a coverage project. For this adversary, they are Baseline.
@@ -1620,7 +1820,7 @@ The 82 controls, with the primary standard anchor for each. The full mapping to 
 
 ## References
 
-Numbered sources used in this document. Inline markers [R#] resolve here. Accessed 14 December 2026.
+Numbered sources used in this document. Inline markers [R#] resolve here. Accessed 17 December 2026.
 
 R1. **HKMA**, *Strengthening Cyber Resilience amid Artificial Intelligence-Empowered Cyber Threats*. Circular, 2 June 2026. <https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20260529-8-EN/20260529-8-EN.pdf>
 R2. **HKMA**, *Supervisory Guidance for Responsible Adoption of Artificial Intelligence*. Guidance, 15 October 2026. <https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20261015-2-EN/20261015-2-EN.pdf>
@@ -1651,4 +1851,23 @@ R26. **IETF**, *RFC 9700: Best Current Practice for OAuth 2.0 Security*. RFC, Ja
 R27. **OWASP**, *SAML Security Cheat Sheet*. Guidance, current. <https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html>
 R28. **NIST**, *AI Risk Management Framework (AI RMF 1.0) and Generative AI Profile*. Framework, 2023-2024. <https://www.nist.gov/itl/ai-risk-management-framework>
 R29. **Gibson Dunn**, *Hong Kong regulators call for strengthened cyber resilience against AI-enabled cyber threats*. Legal analysis, 10 June 2026. <https://www.gibsondunn.com/hong-kong-regulators-call-for-strengthened-cyber-resilience-against-ai-enabled-cyber-threats/>
-
+R30. **NIST**, *SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management*. Special publication, July 2025. <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf>
+R31. **IETF**, *RFC 9470: OAuth 2.0 Step Up Authentication Challenge Protocol*. RFC, September 2023. <https://www.rfc-editor.org/rfc/rfc9470.html>
+R32. **IETF**, *RFC 6749: The OAuth 2.0 Authorization Framework*. RFC, October 2012. <https://www.rfc-editor.org/rfc/rfc6749.html>
+R33. **IETF**, *RFC 6750: The OAuth 2.0 Bearer Token Usage*. RFC, October 2012. <https://www.rfc-editor.org/rfc/rfc6750.html>
+R34. **IETF**, *RFC 8252: OAuth 2.0 for Native Apps*. RFC, October 2017. <https://www.rfc-editor.org/rfc/rfc8252.html>
+R35. **CISA**, *Implementing Phishing-Resistant MFA*. Fact sheet, October 2022. <https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf>
+R36. **Meyer et al. (Microsoft)**, *How effective is multifactor authentication at deterring cyberattacks?*. Research paper, 2023. <https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/MFA-Microsoft-Research-Paper-update.pdf>
+R37. **Microsoft Threat Intelligence**, *Storm-2372 conducts device code phishing campaign*. Research blog, 13 February 2025. <https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/>
+R38. **Huntress**, *How OAuth 2.0 device code phishing works in Azure and Google*. Research blog, February 2025. <https://www.huntress.com/blog/oh-auth-2-0-device-code-phishing-in-google-cloud-and-azure>
+R39. **Microsoft Learn**, *Deprecation of Basic authentication in Exchange Online*. Documentation, current. <https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online>
+R40. **Microsoft Learn**, *Conditional Access for workload identities*. Documentation, current. <https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity>
+R41. **Microsoft Learn**, *Token theft playbook*. Documentation, current. <https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-token-theft>
+R42. **Microsoft Learn**, *How Token Protection enhances Conditional Access policies*. Documentation, current. <https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection>
+R43. **Microsoft Learn**, *Detect and remediate illicit consent grants in Microsoft 365*. Documentation, current. <https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-illicit-consent-grants>
+R44. **Microsoft Learn**, *How number matching works in MFA push notifications for Authenticator*. Documentation, current. <https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match>
+R45. **Microsoft Learn**, *Manage emergency access accounts in Microsoft Entra ID*. Documentation, current. <https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access>
+R46. **AWS**, *Secure API access with MFA*. Documentation, current. <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html>
+R47. **Uber**, *Security update*. Newsroom statement, 19 September 2022. <https://www.uber.com/newsroom/security-update/>
+R48. **GitGuardian**, *The State of Secrets Sprawl 2026*. Report, 2026. <https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/>
+R49. **SC Media**, *Microsoft enables number matching for all Authenticator push notifications*. News article, 9 May 2023. <https://www.scworld.com/news/microsoft-enables-number-matching-for-all-authenticator-push-notifications>

@@ -1,6 +1,6 @@
 # Pattern catalogue
 
-Eighteen recurring API security failures, each mapped to controls in the register. Every card has the same six parts: the anti-pattern, the real-world case, the target configuration, how to test it, what success looks like, and the standards anchors. Each card also carries a verification block that separates what external scanning can evidence from what an ARTEX-class red team can test, and names the evidence that neither method can produce.
+Twenty-two recurring API security failures, each mapped to controls in the register. Every card has the same six parts: the anti-pattern, the real-world case, the target configuration, how to test it, what success looks like, and the standards anchors. Each card also carries a verification block that separates what external scanning can evidence from what an ARTEX-class red team can test, and names the evidence that neither method can produce.
 
 | ID | Pattern | Domain | External scan | ARTEX red team | Controls |
 |---|---|---|---|---|---|
@@ -22,9 +22,13 @@ Eighteen recurring API security failures, each mapped to controls in the registe
 | P-16 | The pen test that tests the flagship | API-12 | Partial | Direct | API-12.2, API-12.3, API-12.4 |
 | P-17 | The change that bypasses review | API-02 | Partial | Partial | API-02.2, API-02.7, API-01.4, API-12.1 |
 | P-18 | The data you did not need to return | API-06 | Partial | Partial | API-06.2, API-04.3, API-06.4, API-07.2 |
+| P-19 | The factor that lives with the workload | API-03 | Partial | Partial | API-02.4, API-03.4, API-03.5, API-03.6, API-03.7 |
+| P-20 | The MFA that stops at the login page | API-03 | None | Partial | API-03.1, API-03.3, API-03.8 |
+| P-21 | The phishing that MFA does not stop | API-03 | None | Partial | API-03.1, API-03.2, API-03.3, API-09.4, API-10.5 |
+| P-22 | The push prompt that never stops | API-03 | None | None | API-03.8, API-09.4, API-09.5, API-12.6 |
 
 ## How to use a card
 
 The anti-pattern is written to be recognisable in an architecture review. The real-world case is the evidence that it happens. The target configuration is vendor-neutral; add the institution's product-specific settings underneath it. The test is the evidence that the control operates, not that it exists. The success criteria are the thresholds for a control dashboard.
 
-The verification labels are **Direct**, **Partial** and **None**. Direct means the method can produce primary evidence for that pattern. Partial means it produces supporting evidence or finds symptoms, not the control itself. None means it cannot see the control, and a clean result from that method is not evidence. Four patterns are directly scan-verifiable; eight are directly testable by an ARTEX-class red team. The overlap is not complete, which is the point.
+The verification labels are **Direct**, **Partial** and **None**. Direct means the method can produce primary evidence for that pattern. Partial means it produces supporting evidence or finds symptoms, not the control itself. None means it cannot see the control, and a clean result from that method is not evidence. Four patterns are directly scan-verifiable; eight are directly testable by an ARTEX-class red team. The four MFA cards added in v1.3 are mostly protocol tests and configuration reviews; the crosswalk in `MFA-api-access.md` maps the 14 MFA anti-patterns to cards. The overlap is not complete, which is the point.
